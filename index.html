@@ -1,0 +1,495 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MeWe | Home</title>
+
+<!-- Bootstrap 5 -->
+<link href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.3/css/bootstrap.min.css" rel="stylesheet">
+<!-- Bootstrap Icons -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap-icons/1.11.3/font/bootstrap-icons.min.css">
+<!-- Google Fonts -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+
+<style>
+  :root{
+    --bg-soft: #eef4fb;
+    --header-blue: #a9dcf5;
+    --pink-red: #ff5a67;
+    --pink-red-soft: #ffe1e4;
+    --yellow: #ffd23f;
+    --avatar-pink: #ffd0cf;
+    --avatar-lav: #d9c9f5;
+    --avatar-mint: #cdeed7;
+    --avatar-sky: #cfe9fb;
+    --text-dark: #1f2430;
+    --text-mute: #8a93a3;
+    --card-radius: 16px;
+  }
+
+  body{
+    font-family: 'Inter', sans-serif;
+    background: var(--bg-soft);
+    color: var(--text-dark);
+  }
+
+  h1,h2,h3,h4,h5, .brand, .section-title{
+    font-family: 'Poppins', sans-serif;
+  }
+
+  /* ===== Top bar ===== */
+  .topbar{
+    background: var(--header-blue);
+    padding: 14px 28px;
+  }
+
+  .brand-mark{
+    width: 42px;
+    height: 42px;
+    border-radius: 12px;
+    background: linear-gradient(135deg, #ff5a67, #6a5cff);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #fff;
+    font-weight: 700;
+    font-size: 20px;
+  }
+
+  .search-wrap{
+    max-width: 460px;
+  }
+
+  .search-wrap input{
+    border-radius: 30px;
+    border: 1.5px solid #1f2430;
+    padding: 10px 20px;
+    font-size: 0.95rem;
+  }
+  .search-wrap input:focus{
+    box-shadow: none;
+    border-color: #1f2430;
+  }
+
+  .icon-btn{
+    width: 42px;
+    height: 42px;
+    border-radius: 12px;
+    background: #fff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--text-dark);
+    font-size: 1.1rem;
+    border: none;
+  }
+  .icon-btn:hover{ background:#f1f1f1; }
+
+  .user-chip img{
+    width: 44px;
+    height: 44px;
+    object-fit: cover;
+    border-radius: 12px;
+    background: var(--avatar-pink);
+    padding: 2px;
+  }
+  .user-chip .name{
+    font-weight: 600;
+    font-size: 0.9rem;
+    line-height: 1.1;
+  }
+  .user-chip .handle{
+    font-size: 0.78rem;
+    color: var(--text-mute);
+  }
+
+  /* ===== Layout ===== */
+  .layout{
+    padding: 22px 22px 60px;
+  }
+
+  .panel-card{
+    background: #fff;
+    border-radius: var(--card-radius);
+    box-shadow: 0 4px 18px rgba(31,36,48,0.05);
+  }
+
+  /* ===== Left sidebar ===== */
+  .profile-card{
+    padding: 26px 18px;
+    text-align: center;
+  }
+  .profile-card img{
+    width: 96px;
+    height: 96px;
+    object-fit: cover;
+    border-radius: 20px;
+    background: var(--avatar-pink);
+    padding: 4px;
+  }
+  .profile-card .name{
+    font-weight: 600;
+    margin-top: 12px;
+    font-size: 1.05rem;
+  }
+
+  .side-nav{
+    padding: 6px 18px 24px;
+  }
+  .side-nav .section-title{
+    color: var(--pink-red);
+    font-weight: 600;
+    font-size: 0.95rem;
+    margin: 18px 0 12px;
+  }
+  .side-link{
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 9px 10px;
+    border-radius: 10px;
+    color: var(--text-dark);
+    text-decoration: none;
+    font-size: 0.92rem;
+    font-weight: 500;
+    margin-bottom: 4px;
+  }
+  .side-link:hover{ background: var(--bg-soft); color: var(--text-dark); }
+  .side-link .ico{
+    width: 30px;
+    height: 30px;
+    border-radius: 8px;
+    background: var(--avatar-sky);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.85rem;
+    flex-shrink: 0;
+  }
+  .side-link.logout{ color: #fff; }
+  .side-link.logout .ico{ background: var(--pink-red); color:#fff; }
+  .side-link.logout{ background: var(--pink-red); }
+  .side-link.logout:hover{ background:#ff4553; color:#fff; }
+
+  /* ===== Composer ===== */
+  .composer-actions{
+    display: flex;
+    gap: 26px;
+    padding: 18px 22px;
+    flex-wrap: wrap;
+    border-bottom: 1px solid #eef0f4;
+  }
+  .composer-actions .action{
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-weight: 600;
+    font-size: 0.92rem;
+    color: var(--text-dark);
+  }
+  .action-dot{
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    background: var(--yellow);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.85rem;
+    color: #4a3900;
+  }
+  .composer-box{
+    margin: 18px 22px 22px;
+    background: var(--bg-soft);
+    border-radius: 12px;
+    padding: 16px 18px;
+    color: var(--text-mute);
+    font-size: 0.92rem;
+  }
+
+  /* ===== Posts ===== */
+  .post-card{
+    padding: 20px 22px;
+  }
+  .post-card img.avatar{
+    width: 46px;
+    height: 46px;
+    object-fit: cover;
+    border-radius: 12px;
+    background: var(--avatar-lav);
+    padding: 2px;
+  }
+  .post-card .name{
+    font-weight: 700;
+    font-size: 0.95rem;
+  }
+  .post-card .handle{
+    color: var(--text-mute);
+    font-size: 0.82rem;
+    font-weight: 500;
+  }
+  .post-card .tagline{
+    font-size: 0.85rem;
+    color: var(--text-mute);
+    margin-top: 2px;
+  }
+  .post-card .highlight{
+    color: var(--pink-red);
+    font-weight: 700;
+    font-size: 0.85rem;
+    margin-top: 10px;
+  }
+  .post-card .body-text{
+    font-size: 0.9rem;
+    margin-top: 4px;
+    line-height: 1.5;
+  }
+  .post-media{
+    margin-top: 14px;
+    border-radius: 12px;
+    overflow: hidden;
+  }
+  .post-media img{
+    width: 100%;
+    display: block;
+    max-height: 320px;
+    object-fit: cover;
+  }
+
+  /* ===== Right sidebar ===== */
+  .aside-card{
+    padding: 20px;
+  }
+  .aside-card .section-title{
+    color: var(--pink-red);
+    font-weight: 600;
+    font-size: 0.95rem;
+    margin-bottom: 16px;
+  }
+  .suggest-row{
+    display: flex;
+    gap: 12px;
+    margin-bottom: 16px;
+  }
+  .suggest-row img{
+    width: 46px;
+    height: 46px;
+    object-fit: cover;
+    border-radius: 12px;
+    flex-shrink: 0;
+  }
+  .suggest-row .name{
+    font-weight: 600;
+    font-size: 0.88rem;
+  }
+  .suggest-row .desc{
+    font-size: 0.76rem;
+    color: var(--text-mute);
+    line-height: 1.3;
+  }
+  .suggest-row .followers{
+    color: #4a7cff;
+    font-size: 0.76rem;
+    font-weight: 600;
+  }
+
+  .boost-img{
+    border-radius: 12px;
+    overflow: hidden;
+    margin-bottom: 10px;
+  }
+  .boost-img img{
+    width: 100%;
+    height: 150px;
+    object-fit: cover;
+    display: block;
+  }
+  .boost-caption{
+    font-size: 0.85rem;
+  }
+  .boost-caption .handle{
+    font-weight: 700;
+  }
+
+  @media (max-width: 991px){
+    .left-col, .right-col{ margin-bottom: 20px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ===== Top Bar ===== -->
+<header class="topbar">
+  <div class="d-flex align-items-center justify-content-between flex-wrap gap-3">
+    <div class="d-flex align-items-center gap-3 flex-grow-1">
+      <div class="brand-mark">M</div>
+      <div class="search-wrap w-100">
+        <div class="position-relative">
+          <input type="text" class="form-control ps-4" placeholder="Search for friends here...">
+          <i class="bi bi-search position-absolute" style="right:18px; top:50%; transform:translateY(-50%); color:#1f2430;"></i>
+        </div>
+      </div>
+    </div>
+
+    <div class="d-flex align-items-center gap-3">
+      <div class="d-flex align-items-center gap-2 user-chip">
+        <img src="https://api.dicebear.com/7.x/avataaars/svg?seed=SteveR&backgroundColor=ffd0cf" alt="Steve Rogers">
+        <div>
+          <div class="name">Steve Rogers</div>
+          <div class="handle">@steve_rogers</div>
+        </div>
+      </div>
+      <button class="icon-btn"><i class="bi bi-gear"></i></button>
+      <button class="icon-btn"><i class="bi bi-lightbulb"></i></button>
+      <button class="icon-btn"><i class="bi bi-bell"></i></button>
+    </div>
+  </div>
+</header>
+
+<!-- ===== Main Layout ===== -->
+<div class="layout">
+  <div class="row g-3">
+
+    <!-- LEFT SIDEBAR -->
+    <div class="col-lg-2 col-md-3 left-col">
+      <div class="panel-card">
+        <div class="profile-card">
+          <img src="https://api.dicebear.com/7.x/avataaars/svg?seed=SteveR2&backgroundColor=ffd0cf" alt="Steve Rogers">
+          <div class="name">Steve Rogers</div>
+        </div>
+
+        <div class="side-nav">
+          <div class="section-title">Explore panel</div>
+          <a href="#" class="side-link">
+            <span class="ico"><i class="bi bi-person"></i></span> Profile
+          </a>
+          <a href="#" class="side-link">
+            <span class="ico"><i class="bi bi-people"></i></span> Find friends
+          </a>
+          <a href="#" class="side-link">
+            <span class="ico"><i class="bi bi-bar-chart"></i></span> User analytics
+          </a>
+
+          <div class="section-title">Settings</div>
+          <a href="#" class="side-link">
+            <span class="ico"><i class="bi bi-gear"></i></span> Settings
+          </a>
+          <a href="#" class="side-link">
+            <span class="ico"><i class="bi bi-shield-lock"></i></span> Security data
+          </a>
+          <a href="#" class="side-link logout">
+            <span class="ico"><i class="bi bi-box-arrow-right"></i></span> Log out
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <!-- MAIN FEED -->
+    <div class="col-lg-7 col-md-6">
+
+      <!-- Composer -->
+      <div class="panel-card mb-3">
+        <div class="composer-actions">
+          <div class="action"><span class="action-dot"><i class="bi bi-pencil"></i></span> Write a post</div>
+          <div class="action"><span class="action-dot"><i class="bi bi-image"></i></span> Upload photo</div>
+          <div class="action"><span class="action-dot"><i class="bi bi-play-fill"></i></span> Upload video</div>
+        </div>
+        <div class="composer-box">
+          <i class="bi bi-pencil-fill me-2"></i>Write something here...
+        </div>
+      </div>
+
+      <!-- Post 1 -->
+      <div class="panel-card mb-3 post-card">
+        <div class="d-flex gap-3">
+          <img class="avatar" src="https://api.dicebear.com/7.x/avataaars/svg?seed=TonyStark&backgroundColor=d9c9f5" alt="Tony Stark">
+          <div class="flex-grow-1">
+            <span class="name">Tony Stark</span>
+            <span class="handle">@tony_stark_3000</span>
+            <div class="tagline">Cognitive Person | Enthusiastic scientist | Worked on 300....</div>
+            <div class="highlight">*Immediate HIRING*</div>
+            <div class="body-text">Looking for an amazing scientist who knows how to build a suit that can fly high in the sky without any problem.</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Post 2 -->
+      <div class="panel-card mb-3 post-card">
+        <div class="d-flex gap-3">
+          <img class="avatar" src="https://api.dicebear.com/7.x/avataaars/svg?seed=PaulRudd&backgroundColor=cfe9fb" alt="Paul Rudd">
+          <div class="flex-grow-1">
+            <span class="name">Paul Rudd</span>
+            <span class="handle">@antman_wasp</span>
+            <div class="tagline">Smallest creature in this beautiful universe | Flying in colo....</div>
+            <div class="body-text">Exploring the amazing nature with my loved daughter and wife. These kind of visuals can soothen your mind, no matter what is your problem and it makes you to forget all your pains.</div>
+            <div class="post-media">
+              <img src="https://images.unsplash.com/photo-1470252649378-9c29740c9fa8?w=900&q=80" alt="Nature sunset">
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- RIGHT SIDEBAR -->
+    <div class="col-lg-3 col-md-3 right-col">
+
+      <div class="panel-card aside-card mb-3">
+        <div class="section-title">People you may know</div>
+
+        <div class="suggest-row">
+          <img src="https://api.dicebear.com/7.x/avataaars/svg?seed=TonyStark2&backgroundColor=d9c9f5" alt="Tony Stark">
+          <div>
+            <div class="name">Tony Stark</div>
+            <div class="desc">I am a metal man, who saves lots...</div>
+            <div class="followers">6M+ Followers</div>
+          </div>
+        </div>
+
+        <div class="suggest-row">
+          <img src="https://api.dicebear.com/7.x/avataaars/svg?seed=BruceBanners&backgroundColor=cdeed7" alt="Bruce Banners">
+          <div>
+            <div class="name">Bruce Banners</div>
+            <div class="desc">Green human with scietific kno...</div>
+            <div class="followers">3M+ Followers</div>
+          </div>
+        </div>
+
+        <hr class="my-3">
+
+        <div class="suggest-row">
+          <img src="https://api.dicebear.com/7.x/avataaars/svg?seed=NatashaR&backgroundColor=d9c9f5" alt="Natasha Ramanoff">
+          <div>
+            <div class="name">Natasha Ramanoff</div>
+            <div class="desc">Tagged you in her 250th post a...</div>
+          </div>
+        </div>
+
+        <div class="suggest-row mb-0">
+          <img src="https://api.dicebear.com/7.x/avataaars/svg?seed=BartonClint&backgroundColor=ffd0cf" alt="Barton Clint">
+          <div>
+            <div class="name">Barton Clint</div>
+            <div class="desc">Liked your comment on their po...</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="panel-card aside-card">
+        <div class="section-title">Boost your post</div>
+        <div class="boost-img">
+          <img src="https://images.unsplash.com/photo-1552053831-71594a27632d?w=500&q=80" alt="Dog">
+        </div>
+        <div class="boost-caption">
+          <span class="handle">@steve_rogers</span> With my lovable...
+        </div>
+      </div>
+
+    </div>
+
+  </div>
+</div>
+
+</body>
+</html>

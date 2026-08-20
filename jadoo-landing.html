@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Jadoo | Travel, enjoy and live a new and full life</title>
+
+<!-- Bootstrap 5 -->
+<link href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.3/css/bootstrap.min.css" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap-icons/1.11.3/font/bootstrap-icons.min.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@600;700;900&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+  :root{
+    --navy: #16213e;
+    --peach: #fdead9;
+    --orange: #f4a531;
+    --coral: #f0664a;
+    --text-mute: #7b7f89;
+  }
+
+  body{
+    font-family: 'Inter', sans-serif;
+    color: var(--navy);
+    background: #fff;
+  }
+
+  .display-font{
+    font-family: 'Fraunces', serif;
+  }
+
+  /* ===== Navbar ===== */
+  .navbar-custom{
+    padding: 24px 0;
+  }
+  .brand-logo{
+    font-family: 'Fraunces', serif;
+    font-weight: 700;
+    font-size: 1.6rem;
+    color: var(--navy);
+  }
+  .brand-logo .dot{
+    color: var(--orange);
+  }
+  .nav-links a{
+    color: var(--navy);
+    text-decoration: none;
+    font-weight: 500;
+    font-size: 0.95rem;
+    margin: 0 16px;
+  }
+  .nav-links a:hover{
+    color: var(--coral);
+  }
+  .btn-signup{
+    border: 1.5px solid var(--navy);
+    border-radius: 30px;
+    padding: 8px 22px;
+    font-weight: 500;
+    font-size: 0.92rem;
+    color: var(--navy);
+    text-decoration: none;
+  }
+  .btn-signup:hover{
+    background: var(--navy);
+    color: #fff;
+  }
+  .lang-select{
+    color: var(--navy);
+    font-weight: 500;
+    font-size: 0.92rem;
+    text-decoration: none;
+  }
+
+  /* ===== Hero ===== */
+  .hero-section{
+    position: relative;
+    overflow: hidden;
+    padding-top: 20px;
+  }
+
+  .hero-blob{
+    position: absolute;
+    top: -8%;
+    right: -6%;
+    width: 62%;
+    height: 115%;
+    background: var(--peach);
+    border-radius: 45% 55% 60% 40% / 50% 45% 55% 50%;
+    z-index: 0;
+  }
+
+  .eyebrow{
+    color: var(--coral);
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    font-size: 0.82rem;
+    margin-bottom: 18px;
+  }
+
+  .hero-title{
+    font-family: 'Fraunces', serif;
+    font-weight: 700;
+    font-size: 3.4rem;
+    line-height: 1.12;
+    color: var(--navy);
+  }
+  .hero-title .strike{
+    position: relative;
+    display: inline-block;
+  }
+  .hero-title .strike::after{
+    content: "";
+    position: absolute;
+    left: -2%;
+    right: -2%;
+    top: 52%;
+    height: 3px;
+    background: var(--coral);
+    transform: rotate(-2deg);
+  }
+
+  .hero-copy{
+    color: var(--text-mute);
+    font-size: 0.98rem;
+    line-height: 1.7;
+    max-width: 420px;
+    margin: 26px 0 34px;
+  }
+
+  .btn-find{
+    background: var(--orange);
+    color: #fff;
+    border: none;
+    border-radius: 30px;
+    padding: 14px 32px;
+    font-weight: 600;
+    font-size: 0.95rem;
+    box-shadow: 0 12px 24px rgba(244,165,49,0.35);
+  }
+  .btn-find:hover{
+    background: #e6961e;
+    color: #fff;
+  }
+
+  .play-demo{
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    text-decoration: none;
+    color: var(--navy);
+    font-weight: 500;
+    font-size: 0.92rem;
+  }
+  .play-circle{
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    background: var(--coral);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #fff;
+    font-size: 1.1rem;
+    flex-shrink: 0;
+    box-shadow: 0 10px 20px rgba(240,102,74,0.35);
+  }
+
+  /* ===== Hero image ===== */
+  .hero-image-wrap{
+    position: relative;
+    z-index: 1;
+    display: flex;
+    justify-content: center;
+    align-items: flex-end;
+    height: 100%;
+    min-height: 480px;
+  }
+  .hero-image-wrap img.traveler{
+    max-height: 480px;
+    width: auto;
+    object-fit: contain;
+    filter: drop-shadow(0 30px 25px rgba(22,33,62,0.18));
+  }
+
+  .plane-icon{
+    position: absolute;
+    color: var(--navy);
+    font-size: 1.4rem;
+    z-index: 2;
+  }
+  .plane-1{ top: 18%; left: 8%; transform: rotate(-15deg); }
+  .plane-2{ top: 30%; right: 4%; transform: rotate(20deg); }
+
+  @media (max-width: 991px){
+    .hero-blob{ width: 100%; height: 70%; top: auto; bottom: 0; right: 0; border-radius: 40% 40% 0 0; }
+    .hero-title{ font-size: 2.4rem; }
+    .hero-image-wrap{ min-height: 340px; margin-top: 20px; }
+    .hero-image-wrap img.traveler{ max-height: 340px; }
+    .nav-links{ display: none !important; }
+  }
+</style>
+</head>
+<body>
+
+<div class="container">
+  <!-- ===== Navbar ===== -->
+  <nav class="navbar navbar-expand-lg navbar-custom">
+    <div class="container-fluid px-0">
+      <a class="brand-logo" href="#">Jad<span class="dot">o</span>o</a>
+
+      <div class="nav-links d-none d-lg-flex mx-auto">
+        <a href="#">Desitnations</a>
+        <a href="#">Hotels</a>
+        <a href="#">Flights</a>
+        <a href="#">Bookings</a>
+      </div>
+
+      <div class="d-flex align-items-center gap-3">
+        <a href="#" class="d-none d-md-inline text-decoration-none fw-medium" style="color:var(--navy); font-size:0.92rem;">Login</a>
+        <a href="#" class="btn-signup">Sign up</a>
+        <a href="#" class="lang-select d-none d-md-inline">EN <i class="bi bi-chevron-down small"></i></a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- ===== Hero ===== -->
+  <section class="hero-section">
+    <div class="hero-blob"></div>
+    <div class="row align-items-center position-relative" style="z-index:1;">
+
+      <div class="col-lg-6 py-5">
+        <div class="eyebrow">BEST DESTINATIONS AROUND THE WORLD</div>
+        <h1 class="hero-title">
+          Travel, <span class="strike">enjoy</span><br>
+          and live a new<br>
+          and full life
+        </h1>
+        <p class="hero-copy">
+          Built Wicket longer admire do barton vanity itself do in it.
+          Preferred to sportsmen it engrossed listening. Park gate
+          sell they west hard for the.
+        </p>
+
+        <div class="d-flex align-items-center gap-4 flex-wrap">
+          <button class="btn-find">Find out more</button>
+          <a href="#" class="play-demo">
+            <span class="play-circle"><i class="bi bi-play-fill"></i></span>
+            Play Demo
+          </a>
+        </div>
+      </div>
+
+      <div class="col-lg-6">
+        <div class="hero-image-wrap">
+          <i class="bi bi-airplane-fill plane-icon plane-1"></i>
+          <i class="bi bi-airplane-fill plane-icon plane-2"></i>
+          <img class="traveler" src="png-transparent-traveling-woman-woman-with-suitcase-walks.png" alt="Traveler with backpack and suitcase">
+        </div>
+      </div>
+
+    </div>
+  </section>
+</div>
+
+</body>
+</html>
